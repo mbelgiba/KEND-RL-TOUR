@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кендірлі - Ұсынылым</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+
+        .slide {
+            width: 1920px;
+            height: 1080px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(200px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Slide 1: Титульный слайд */
+        .slide-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .slide-1 h1 {
+            font-size: 120px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: slideInUp 1s ease;
+        }
+
+        .slide-1 .subtitle {
+            font-size: 48px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: slideInUp 1.2s ease;
+        }
+
+        .slide-1 .description {
+            font-size: 32px;
+            max-width: 1200px;
+            opacity: 0.8;
+            animation: slideInUp 1.4s ease;
+        }
+
+        /* Slide 2: О проекте */
+        .slide-2 {
+            background: linear-gradient(135deg, #1a8b7a 0%, #0d6b5f 100%);
+            color: white;
+            padding: 80px;
+        }
+
+        .slide-2-content {
+            max-width: 1600px;
+            width: 100%;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .slide-2 h2 {
+            font-size: 80px;
+            margin-bottom: 50px;
+            border-bottom: 4px solid rgba(255,255,255,0.3);
+            padding-bottom: 30px;
+        }
+
+        .slide-2 .about-text {
+            font-size: 36px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .slide-2 .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-box {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 6px solid #ffd700;
+            animation: zoomIn 1s ease;
+        }
+
+        .feature-box i {
+            font-size: 48px;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box p {
+            font-size: 22px;
+            opacity: 0.9;
+        }
+
+        /* Slide 3: Туристические места */
+        .slide-3 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 60px;
+            overflow: auto;
+        }
+
+        .slide-3-content {
+            max-width: 1700px;
+            width: 100%;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .slide-3 h2 {
+            font-size: 70px;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .location-card {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+            animation: zoomIn 1s ease;
+        }
+
+        .location-card:hover {
+            transform: scale(1.05);
+        }
+
+        .location-card i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .location-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .location-card p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Slide 4: Сан. программа */
+        .slide-4 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #333;
+            padding: 60px;
+        }
+
+        .slide-4-content {
+            max-width: 1600px;
+            width: 100%;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .slide-4 h2 {
+            font-size: 70px;
+            margin-bottom: 40px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .program-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .day-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 6px solid #ff6b6b;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            animation: slideInUp 1s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .day-item .day-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ff6b6b;
+            min-width: 100px;
+        }
+
+        .day-item .day-content {
+            flex: 1;
+        }
+
+        .day-item h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .day-item p {
+            font-size: 20px;
+            color: #666;
+        }
+
+        /* Slide 5: Услуги и пакеты */
+        .slide-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #333;
+            padding: 60px;
+        }
+
+        .slide-5-content {
+            max-width: 1600px;
+            width: 100%;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .slide-5 h2 {
+            font-size: 70px;
+            margin-bottom: 50px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: zoomIn 1s ease;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 60px;
+            color: #fa709a;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .service-card p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        /* Slide 6: Цены */
+        .slide-6 {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 60px;
+        }
+
+        .slide-6-content {
+            max-width: 1600px;
+            width: 100%;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .slide-6 h2 {
+            font-size: 70px;
+            margin-bottom: 50px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .price-card {
+            background: rgba(255,255,255,0.15);
+            padding: 40px;
+            border-radius: 15px;
+            border: 3px solid rgba(255,255,255,0.3);
+            text-align: center;
+            animation: zoomIn 1s ease;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .price-card:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .price-card h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .price-card .price {
+            font-size: 56px;
+            font-weight: 700;
+            margin: 20px 0;
+            color: #ffd700;
+        }
+
+        .price-card p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .price-card ul {
+            list-style: none;
+            text-align: left;
+            font-size: 18px;
+            line-height: 2;
+            margin: 20px 0;
+        }
+
+        .price-card li:before {
+            content: "✓ ";
+            color: #ffd700;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Slide 7: Завершение */
+        .slide-7 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .slide-7 h2 {
+            font-size: 80px;
+            margin-bottom: 40px;
+            animation: slideInUp 1s ease;
+        }
+
+        .slide-7 .contact-info {
+            font-size: 32px;
+            margin-bottom: 30px;
+            animation: slideInUp 1.2s ease;
+        }
+
+        .slide-7 .contact-info p {
+            margin: 15px 0;
+        }
+
+        .slide-7 .cta-button {
+            background: #ffd700;
+            color: #333;
+            padding: 20px 60px;
+            font-size: 32px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+            animation: slideInUp 1.4s ease;
+        }
+
+        .slide-7 .cta-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Управление */
+        .controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 24px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #1a8b7a, #f093fb, #4facfe, #fa709a, #11998e);
+            width: 0;
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+
+        /* Навигация клавиатуры */
+        @media (orientation: portrait) {
+            .slide {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Слайд 1: Титулдық бет -->
+        <div class="slide slide-1 active">
+            <h1>КЕНДІРЛІ</h1>
+            <p class="subtitle">Туристік кешен</p>
+            <p class="description">Денсаулық, табиғат және демалыстың жаңа деңгейі</p>
+        </div>
+
+        <!-- Слайд 2: Жобасы туралы -->
+        <div class="slide slide-2">
+            <div class="slide-2-content">
+                <h2>🌍 КЕНДІРЛІ жобасы туралы</h2>
+                <p class="about-text">
+                    КЕНДІРЛІ – Қазақстанның Маңғыстау облысындағы Каспий теңізінің жағасында орналасқан 
+                    сауықтыру және демалысты біріктіретін инновациялық туристік кешен
+                </p>
+                <div class="about-features">
+                    <div class="feature-box">
+                        <i class="fas fa-map-location-dot"></i>
+                        <h3>Стратегиялық орналасуы</h3>
+                        <p>Каспий теңізінің жағасында экологиялық таза аймақта</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fas fa-hospital"></i>
+                        <h3>Медициналық орталық</h3>
+                        <p>Заманауи жабдықтар және біліктіді мамандар</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fas fa-leaf"></i>
+                        <h3>Экология</h3>
+                        <p>Табиғи ем және аймақтың пайдалы климаты</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fas fa-users"></i>
+                        <h3>Экономика</h3>
+                        <p>Жағалай орындарын ашу және аймақты дамыту</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 3: Туристік орындар -->
+        <div class="slide slide-3">
+            <div class="slide-3-content">
+                <h2>📍 Туристік орындар</h2>
+                <div class="locations-grid">
+                    <div class="location-card">
+                        <i class="fas fa-bed"></i>
+                        <h3>Кендірлі Санаторийі</h3>
+                        <p>Заманауи ыңғай-құралдар және медициналық қызметтемі негізгі кешен</p>
+                    </div>
+                    <div class="location-card">
+                        <i class="fas fa-mountain"></i>
+                        <h3>Шерқала</h3>
+                        <p>Тау-монолиті, табиғаттың сәндігі, пешеуілік саяхаттарына лайық</p>
+                    </div>
+                    <div class="location-card">
+                        <i class="fas fa-gopuram"></i>
+                        <h3>Бекет-Ата</h3>
+                        <p>Тарихи және рухани мәні бар сасақталған орын</p>
+                    </div>
+                    <div class="location-card">
+                        <i class="fas fa-landmark"></i>
+                        <h3>Торыщ</h3>
+                        <p>Ерекше архитектурасы бар тарихи ескерткіш</p>
+                    </div>
+                    <div class="location-card">
+                        <i class="fas fa-binoculars"></i>
+                        <h3>Бозжыра</h3>
+                        <p>Панорамалық көріністері және бай флорасы бар сұлу шатқал</p>
+                    </div>
+                    <div class="location-card">
+                        <i class="fas fa-compass"></i>
+                        <h3>Боқты</h3>
+                        <p>Ерекше геологиялық құрылымдарымен қоршалған шөл шеті</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 4: 5 күндік бағдарлама -->
+        <div class="slide slide-4">
+            <div class="slide-4-content">
+                <h2>📅 5 күндік сауықтыру бағдарламасы</h2>
+                <div class="program-timeline">
+                    <div class="day-item">
+                        <div class="day-number">1 күн</div>
+                        <div class="day-content">
+                            <h3>Келу және қайта бейімделу</h3>
+                            <p>Тіркеу, орналастыру, медициналық тексеріс, аумағын таныстыру</p>
+                        </div>
+                    </div>
+                    <div class="day-item">
+                        <div class="day-number">2 күн</div>
+                        <div class="day-content">
+                            <h3>Сауықтыру процедуралары</h3>
+                            <p>SPA-процедуралар, балшық емі, фитнес және йога сабақтары</p>
+                        </div>
+                    </div>
+                    <div class="day-item">
+                        <div class="day-number">3 күн</div>
+                        <div class="day-content">
+                            <h3>Орындарға экскурсия</h3>
+                            <p>Шерқала және Бекет-Атаға гид сопровождағасында, фото сессиясы</p>
+                        </div>
+                    </div>
+                    <div class="day-item">
+                        <div class="day-number">4 күн</div>
+                        <div class="day-content">
+                            <h3>Амалдар және демалыс</h3>
+                            <p>Бозжыраға саяхат, кешкі процедуралар және медитация</p>
+                        </div>
+                    </div>
+                    <div class="day-item">
+                        <div class="day-number">5 күн</div>
+                        <div class="day-content">
+                            <h3>Аяқталу</h3>
+                            <p>Соңғы процедуралар, дәрігерге консультация, үйге жіберу</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 5: Қызметтер және пакеттер -->
+        <div class="slide slide-5">
+            <div class="slide-5-content">
+                <h2>🎁 Қызметтер және пакеттер</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-spa"></i>
+                        <h3>SPA және массаж</h3>
+                        <p>Ең сіңген мастерлердің кәсіби SPA-процедуралары және ем массажы</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-dumbbell"></i>
+                        <h3>Фитнес</h3>
+                        <p>Тренерлері және жеке бағдарламалары бар заманауи фитнес-орталығы</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-utensils"></i>
+                        <h3>Тамақтану</h3>
+                        <p>Жергілік өндіктерінен дайындалған пайдалы диета тамақтануы</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-person-hiking"></i>
+                        <h3>Экскурсиялар</h3>
+                        <p>Аймақтың құндылығын аралап өтуге арналған толы бағдарламалар</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-bed"></i>
+                        <h3>Тұрағын орны</h3>
+                        <p>Теңізге көрінген ыңғайлы бөлмелер және заманауи ыңғай-құралдар</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-stethoscope"></i>
+                        <h3>Медицина</h3>
+                        <p>Сағат сайын медициналық ынамдыру және дәрігерлердің кеңесі</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 6: Бағалар -->
+        <div class="slide slide-6">
+            <div class="slide-6-content">
+                <h2>💰 Баға пакеттері</h2>
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <h3>🌟 Эконом</h3>
+                        <div class="price">50,000₸</div>
+                        <p>5 күнге (1 адам)</p>
+                        <ul>
+                            <li>Тұрағын орны</li>
+                            <li>Күнде 3 тамақ</li>
+                            <li>2 процедура</li>
+                            <li>1 экскурсия</li>
+                        </ul>
+                    </div>
+                    <div class="price-card">
+                        <h3>⭐ Орындалтан</h3>
+                        <div class="price">75,000₸</div>
+                        <p>5 күнге (1 адам)</p>
+                        <ul>
+                            <li>Премиум тұрағын орны</li>
+                            <li>Күнде 3 тамақ</li>
+                            <li>4 процедура</li>
+                            <li>2 экскурсия</li>
+                        </ul>
+                    </div>
+                    <div class="price-card">
+                        <h3>✨ Люкс</h3>
+                        <div class="price">120,000₸</div>
+                        <p>5 күнге (1 адам)</p>
+                        <ul>
+                            <li>Люкс бөлме</li>
+                            <li>5-жұлдызды тамақ</li>
+                            <li>Шектеусіз процедуралар</li>
+                            <li>Барлық экскурсиялар қосылған</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 7: Аяқталу -->
+        <div class="slide slide-7">
+            <h2>Бізге қосылыңыз!</h2>
+            <div class="contact-info">
+                <p>📞 +7 702 (978) 30-61</p>
+                <p>📧 info@kendirli.kz</p>
+                <p>🌐 www.kendirli.kz</p>
+            </div>
+            <div style="margin: 40px 0;">
+                <p style="font-size: 24px; margin-bottom: 20px;">Сайтқа өту үшін QR кодын сканирлеңіз:</p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=http://localhost/index.html" alt="QR Code" style="width: 300px; height: 300px; border: 3px solid white; border-radius: 10px;">
+            </div>
+            <button class="cta-button" onclick="window.location.href='index.html'">Немесе Басыңыз</button>
+        </div>
+    </div>
+
+    <!-- Басқару -->
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">7</span>
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="prev-btn" onclick="prevSlide()">← Артқа</button>
+        <button class="btn" id="play-pause-btn" onclick="toggleAutoPlay()">▶ Авто</button>
+        <button class="btn" id="next-btn" onclick="nextSlide()">Алға →</button>
+    </div>
+
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let autoPlayInterval = null;
+        let isAutoPlay = false;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            updateProgressBar();
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+
+        function toggleAutoPlay() {
+            isAutoPlay = !isAutoPlay;
+            const btn = document.getElementById('play-pause-btn');
+            
+            if (isAutoPlay) {
+                btn.textContent = '⏸ Тоқтату';
+                autoPlayInterval = setInterval(() => {
+                    nextSlide();
+                }, 5000);
+            } else {
+                btn.textContent = '▶ Авто';
+                clearInterval(autoPlayInterval);
+            }
+        }
+
+        // Пернелік басқару
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === ' ') {
+                e.preventDefault();
+                toggleAutoPlay();
+            }
+            if (e.key === 'Escape' && isAutoPlay) toggleAutoPlay();
+        });
+
+        // Инициализация
+        document.getElementById('total-slides').textContent = totalSlides;
+        updateProgressBar();
+    </script>
+</body>
+</html>
